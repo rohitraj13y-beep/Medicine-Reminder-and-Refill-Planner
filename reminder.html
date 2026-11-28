@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Reminder & Refill Planner</title>
+    <link rel="stylesheet" href="medicine.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">✚</div>
+            <div>
+                <strong>MedTrack</strong>
+                <span>Personal medicine organizer</span>
+            </div>
+        </div>
+
+        <button id="notifyBtn" class="outline-btn">
+            Enable notifications
+        </button>
+    </header>
+
+    <main class="container">
+
+        <!-- Welcome Section -->
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">YOUR DAILY HEALTH ORGANIZER</p>
+                <h1>Stay on track with your medicines.</h1>
+                <p class="subtitle">
+                    Organize schedules, keep track of doses, and plan refills.
+                </p>
+            </div>
+
+            <div class="welcome-art">
+                💊 <span>✓</span>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-icon purple">▣</div>
+                <div>
+                    <span>Medicines added</span>
+                    <strong id="totalCount">0</strong>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <div>
+                    <span>Marked taken today</span>
+                    <strong id="takenCount">0</strong>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon orange">◷</div>
+                <div>
+                    <span>Refills coming up</span>
+                    <strong id="refillCount">0</strong>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- Main Content -->
+        <div class="main-grid">
+
+            <!-- Medicine Form -->
+            <section class="panel form-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">MEDICINE DETAILS</p>
+                        <h2 id="formTitle">Add a medicine</h2>
+                    </div>
+                    <span class="heading-icon">＋</span>
+                </div>
+
+                <form id="medicineForm">
+
+                    <input type="hidden" id="medicineId">
+
+                    <label>
+                        Medicine name
+                        <input
+                            id="name"
+                            type="text"
+                            required
+                            placeholder="e.g. Medicine name"
+                        >
+                    </label>
+
+                    <div class="two-col">
+
+                        <label>
+                            Units per dose
+                            <input
+                                id="dose"
+                                type="number"
+                                min="1"
+                                value="1"
+                                required
+                            >
+                        </label>
+
+                        <label>
+                            Schedule
+                            <select id="frequency">
+                                <option value="daily">Daily</option>
+                                <option value="twice">Twice a day</option>
+                                <option value="custom">Custom times</option>
+                            </select>
+                        </label>
+
+                    </div>
+
+                    <label>
+                        Reminder time(s)
+                        <input
+                            id="times"
+                            type="text"
+                            required
+                            placeholder="08:00, 20:00"
+                        >
+
+                        <small>
+                            Use 24-hour time; separate multiple times with commas.
+                        </small>
+                    </label>
+
+                    <div class="two-col">
+
+                        <label>
+                            Starting quantity
+                            <input
+                                id="quantity"
+                                type="number"
+                                min="0"
+                                required
+                                placeholder="e.g. 30"
+                            >
+                        </label>
+
+                        <label>
+                            Refill alert at
+                            <input
+                                id="threshold"
+                                type="number"
+                                min="0"
+                                value="5"
+                                required
+                            >
+                        </label>
+
+                    </div>
+
+                    <label>
+                        Start date
+                        <input id="startDate" type="date" required>
+                    </label>
+
+                    <div class="form-actions">
+                        <button
+                            type="submit"
+                            class="primary-btn"
+                            id="saveBtn"
+                        >
+                            ＋ Add medicine
+                        </button>
+
+                        <button
+                            type="button"
+                            class="secondary-btn hidden"
+                            id="cancelEdit"
+                        >
+                            Cancel
+                        </button>
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- Medicine List -->
+            <section class="panel medicines-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">YOUR LIST</p>
+                        <h2>My medicines</h2>
+                    </div>
+
+                    <span class="pill" id="listCount">0 medicines</span>
+                </div>
+
+                <div id="medicineList" class="medicine-list"></div>
+
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon">💊</div>
+                    <h3>No medicines yet</h3>
+                    <p>Add your first medicine using the form.</p>
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- History Section -->
+        <section class="panel history-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">DAILY LOG</p>
+                    <h2>Today's history</h2>
+                </div>
+
+                <span class="pill" id="todayLabel"></span>
+            </div>
+
+            <div id="historyList" class="history-list"></div>
+
+        </section>
+
+        <footer>
+            MedTrack is a personal organizer only.
+            Follow instructions from your healthcare professional or medicine label.
+            It does not recommend or change dosage.
+        </footer>
+
+    </main>
+
+    <script src="medicine.js"></script>
+</body>
+</html>
